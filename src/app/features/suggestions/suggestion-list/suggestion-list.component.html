@@ -1,0 +1,33 @@
+<div class="container mt-4">
+  <div class="row mb-4">
+    <div class="col-md-8">
+      <h2>Liste des suggestions</h2>
+    </div>
+    <div class="col-md-4 text-end">
+      <button (click)="goToAddSuggestion()" class="btn btn-primary">Ajouter suggestion</button>
+    </div>
+  </div>
+
+  <div *ngIf="suggestions.length === 0" class="alert alert-info">
+    <p class="mb-0">Aucune suggestion pour le moment.</p>
+  </div>
+
+  <div *ngIf="suggestions.length > 0">
+    <div *ngFor="let suggestion of suggestions" class="card mb-3">
+      <div class="card-body">
+        <h5 class="card-title">{{ suggestion.title }}</h5>
+        <p class="card-text">{{ suggestion.description }}</p>
+        <div class="row">
+          <div class="col-md-6">
+            <p><strong>Catégorie :</strong> {{ suggestion.category }}</p>
+            <p><strong>Date :</strong> {{ suggestion.date | date: 'dd/MM/yyyy' }}</p>
+          </div>
+          <div class="col-md-6">
+            <p><strong>Statut :</strong> <span class="badge bg-warning">{{ suggestion.status }}</span></p>
+            <p><strong>Likes :</strong> <span class="badge bg-info">{{ suggestion.nbLikes }}</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,100 @@
+<div class="container mt-4">
+  <div class="card">
+    <div class="card-header bg-light">
+      <h3>Rendu final</h3>
+    </div>
+    <div class="card-body">
+      
+      <form [formGroup]="suggestionForm" (ngSubmit)="onSubmit()">
+
+        <!-- Titre -->
+        <div class="mb-3">
+          <label for="title" class="form-label">Titre :</label>
+          <input 
+            type="text" 
+            id="title" 
+            class="form-control" 
+            formControlName="title"
+            [ngClass]="{'is-invalid': f['title'].touched && f['title'].invalid}"
+          >
+          <!-- Messages d'erreur -->
+          <div *ngIf="f['title'].touched && f['title'].errors" class="text-danger small">
+            <div *ngIf="f['title'].errors['required']">Le titre est obligatoire.</div>
+            <div *ngIf="f['title'].errors['minlength']">Le titre doit avoir au moins 5 caractères.</div>
+            <div *ngIf="f['title'].errors['pattern']">Le titre doit commencer par une majuscule et ne contenir que des lettres.</div>
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div class="mb-3">
+          <label for="description" class="form-label">Description :</label>
+          <textarea 
+            id="description" 
+            class="form-control" 
+            rows="3" 
+            formControlName="description"
+            [ngClass]="{'is-invalid': f['description'].touched && f['description'].invalid}"
+          ></textarea>
+          <!-- Messages d'erreur -->
+          <div *ngIf="f['description'].touched && f['description'].errors" class="text-danger small">
+            <div *ngIf="f['description'].errors['required']">La description est obligatoire.</div>
+            <div *ngIf="f['description'].errors['minlength']">La description doit contenir au moins 30 caractères.</div>
+          </div>
+        </div>
+
+        <!-- Catégorie -->
+        <div class="mb-3">
+          <label for="category" class="form-label">Catégorie :</label>
+          <select 
+            id="category" 
+            class="form-select" 
+            formControlName="category"
+            [ngClass]="{'is-invalid': f['category'].touched && f['category'].invalid}"
+          >
+            <option value="" disabled>-- Sélectionnez une catégorie --</option>
+            <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+          </select>
+          <!-- Messages d'erreur -->
+          <div *ngIf="f['category'].touched && f['category'].errors" class="text-danger small">
+            <div *ngIf="f['category'].errors['required']">La catégorie est obligatoire.</div>
+          </div>
+        </div>
+
+        <!-- Date (Lecture seule) -->
+        <div class="mb-3">
+          <label for="date" class="form-label">Date :</label>
+          <input 
+            type="date" 
+            id="date" 
+            class="form-control" 
+            formControlName="date" 
+            readonly
+          >
+        </div>
+
+        <!-- Status (Lecture seule) -->
+        <div class="mb-3">
+          <label for="status" class="form-label">Status :</label>
+          <input 
+            type="text" 
+            id="status" 
+            class="form-control" 
+            formControlName="status" 
+            readonly
+          >
+        </div>
+
+        <!-- Bouton Soumettre -->
+        <button 
+          type="submit" 
+          class="btn btn-primary" 
+          [disabled]="suggestionForm.invalid"
+        >
+          Soumettre
+        </button>
+
+      </form>
+
+    </div>
+  </div>
+</div>
